@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="description" content="qr - QR Code Generator">
+    <meta name="author" content="">
+    <title>qr - QR Code Generator</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAGUExURf///wAAAFXC034AAAAJcEhZcwAADsMAAA7DAcdvqGQAAAA3SURBVAgdBcEBAQAACMMg1sD3LysA0JbtJM6pcneSO6ct2wHQ1dxp2IEc2gjJNaoMqbrT1gDgAcBXAnTlz67UAAAAAElFTkSuQmCC">
+    <style>
+      th{font-weight:unset;text-align:unset}@media print{html{background-color:#FFF !important}a,a:visited{text-decoration:underline}p,img{page-break-inside:avoid !important;break-inside:avoid !important}}html{background-color:#f4f4f4}body{background-color:#FFF;color:#000}strong,b{color:#000}h1,h2,h3,h4,h5,h6{color:#000}blockquote{border-left-color:#f4f4f4}hr,.vscode-dark hr,.vscode-light hr{border-color:#f4f4f4}h1,.vscode-dark h1,.vscode-light h1,h2,.vscode-dark h2,.vscode-light h2{border-bottom-color:#f4f4f4}html{font-size:16px}body{font-family:'Merriweather','Georgia','Times New Roman',serif;font-weight:300;word-spacing:.1em;letter-spacing:0;line-height:150%}body strong,body b{font-weight:700}pre,code{font-family:'Fira Code','Fira Mono','Courier New',monospace;line-height:133%;font-weight:400;word-spacing:0;letter-spacing:0;line-height:inherit;font-size:.880rem}h1,h2,h3,h4,h5,h6{font-family:'Fira Sans','Trebuchet MS','Arial Black','Arial','Helvetica',sans-serif;font-weight:inherit;word-spacing:0;letter-spacing:0;line-height:110%}h1,h2,h3,h4,h5,h6{font-weight:300}h1 strong,h2 strong,h3 strong,h4 strong,h5 strong,h6 strong,h1 b,h2 b,h3 b,h4 b,h5 b,h6 b{font-weight:700}p{font-size:1rem}h1{font-size:2.618rem}h2{font-size:2.058rem}h3{font-size:1.618rem}h4{font-size:1.272rem}h5{font-size:1.000rem}h6{font-size:.786rem}h1>code{font-size:2.058rem}h2>code{font-size:1.618rem}h3>code{font-size:1.272rem}h4>code{font-size:1rem}h5>code{font-size:.786rem}h6>code{font-size:.618rem}html{max-width:100%}body{max-width:64rem;margin:0 auto;padding:1rem;word-wrap:break-word}table{width:100%}p,h1,h2,h3,h4,h5,h6,blockquote,pre,table,ol,ul{margin:0 0 1.272rem 0}li>ul,li>ol{margin-bottom:0}hr{margin:0}body>*:first-child,body>*:first-child>*:first-child,body>*:first-child>*:first-child>*:first-child,body>*:first-child>*:first-child>*:first-child>*:first-child,body>*:first-child>*:first-child>*:first-child>*:first-child>*:first-child,body>*:first-child>*:first-child>*:first-child>*:first-child>*:first-child>*:first-child,body>*:first-child>*:first-child>*:first-child>*:first-child>*:first-child>*:first-child>*:first-child{margin-bottom:0}blockquote>*:last-child{margin-bottom:1.272rem}blockquote>*:first-child{margin-top:1.272rem}blockquote{border-left-width:8px;border-left-style:solid;padding:0 1.272rem}hr,.vscode-dark hr,.vscode-light hr{height:0;border-width:1px;border-style:solid}h1,h2{border-bottom-width:0;border-bottom-style:none}h1,h2,h3,h4,h5,h6{margin-bottom:1.272rem}img{display:block;max-width:100%;margin-left:auto;margin-right:auto;page-break-inside:avoid !important;break-inside:avoid !important}@media print{.mermaid,.qrcode{page-break-inside:avoid !important;break-inside:avoid !important}}div.mermaid{margin-top:1.272rem;margin-bottom:1.272rem}code.language-customizeTheme,code.language-customizePage,pre:has(>code.language-customizeTheme),pre:has(>code.language-customizePage){display:none}
+      body {
+        font-size: 16px; 
+        text-align: left; 
+        line-height: 1.30;
+        font-variant-ligatures: none;
+        width: 35em;
+      }
+      .leader { font-size: 0.875rem; }
+      .spacer { font-size: 0.625rem; }
+      .footer { font-size: 0.8125rem; }
+      .title { margin-bottom:0; margin-top:0; border:none;}
+      .longInput { width:29rem; }
+      .qrcodeCanvas { display: block; margin: 0 auto; }
+      b { font-weight: 700; }
+      input { font-family:monospace; font-size:0.875rem; font-weight:400 }
+    </style>
+  </head>
+  <body>
+    <h2 class="title"><b>qr</b></h2>
+    <b class="leader">QR Code Generator</b>
+    <div class="spacer">&nbsp;</div>
+    <div><b>Content:</b> <input id="content" type="text" value="" class="longInput" /></div>
+    <canvas class="qrcodeCanvas" id="qrcode"></canvas>
+    <div class="spacer">&nbsp;</div>
+    <div class="footer">&copy; 2026 danpub1, <a href="https://github.com/danpub1/totp">repository on github</a>, uses <a href="https://github.com/soldair/node-qrcode">soldair/node-qrcode</a> (MIT)</div>
+    <script type="module">
+import QRCode from 'https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm';
+
+function initFromUrl() {
+  var url = document.URL;
+  var queryParamSet = url.split('?');
+  if (queryParamSet.length == 2) {
+    document.getElementById('content').value = queryParamSet[1];
+    try {
+      history.replaceState(history.state, '', queryParamSet[0]);
+    } catch {}
+  }
+}
+
+function clear() {
+  var canvas = document.getElementById('qrcode');
+  canvas.width = 0;
+  canvas.height = 0;
+  canvas.style.width = 0;
+  canvas.style.height = 0;
+}
+
+function refresh() {
+  var content = document.getElementById('content').value;
+  if (content) {
+    QRCode.toCanvas(document.getElementById('qrcode'), content, { errorCorrectionLevel: 'M', width: 512 }, function (error) {
+      if (error) {
+        console.error(error);
+        clear();
+      }
+    });
+  } else {
+    clear();
+  }
+}
+
+initFromUrl();
+document.getElementById('content').addEventListener('change', e => refresh());
+document.getElementById('content').addEventListener('keyup', e => refresh());
+refresh();
+    </script>
+  </body>
+</html>
