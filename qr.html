@@ -38,12 +38,20 @@ import QRCode from 'https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm';
 
 function initFromUrl() {
   var url = document.URL;
-  var queryParamSet = url.split('?');
-  if (queryParamSet.length == 2) {
-    document.getElementById('content').value = queryParamSet[1];
-    try {
-      history.replaceState(history.state, '', queryParamSet[0]);
-    } catch {}
+  var splitAt = url.indexOf('?');
+  var base = '';
+  var content = '';
+  if (splitAt != -1 && url.length > splitAt+1) {
+    base = url.substring(0, splitAt)
+    content = url.substring(splitAt+1)
+    if (content) {
+      document.getElementById('content').value = content;
+      if (base) {
+        try {
+          history.replaceState(history.state, '', base);
+        } catch {}
+      }
+    }
   }
 }
 
