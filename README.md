@@ -22,6 +22,8 @@ If the secret is empty and the '#' (hash) button is pressed, a new random secret
 
 Note that if length=10, the leading digit is only 0, 1, or 2.
 
+The content of the otpauth:// url may be appended as a fragment to this url to initialize it.  The otpauth:// link at the bottom demonstrates this.
+
 # qr - QR code generator
 
 [https://danpub1.github.io/totp/qr.html](https://danpub1.github.io/totp/qr.html)
