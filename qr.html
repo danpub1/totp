@@ -38,7 +38,7 @@ import QRCode from 'https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm';
 
 function initFromUrl() {
   var url = document.URL;
-  var splitAt = url.indexOf('?');
+  var splitAt = url.indexOf('#');
   var base = '';
   var content = '';
   if (splitAt != -1 && url.length > splitAt+1) {
