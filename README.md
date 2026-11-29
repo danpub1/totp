@@ -32,6 +32,6 @@ The content of the otpauth:// url may be appended as a fragment to this url to i
 
 Enter a value to be encoded.  
 
-The value to be encoded may also be encoded as the parameter in the url, e.g.
+The value to be encoded may also be encoded as the fragment of the url, e.g.
 
-https://danpub1.github.io/totp/qr.html?otpauth://totp/u?secret=LOZDO2BGJJXGJRKNQLX5UHABTKW2ZB27
+https://danpub1.github.io/totp/qr.html#otpauth://totp/u?secret=LOZDO2BGJJXGJRKNQLX5UHABTKW2ZB27
