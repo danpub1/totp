@@ -428,6 +428,7 @@ function refreshRemaining(initial) {
 }
 
 initFromUrl();
+window.addEventListener('hashchange', e => initFromUrl());
 document.getElementById('issuer').addEventListener('change', e => refresh())
 document.getElementById('issuer').addEventListener('keyup', e => refresh())
 document.getElementById('account').addEventListener('change', e => refresh())
