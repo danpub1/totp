@@ -51,6 +51,7 @@ function initFromUrl() {
           history.replaceState(history.state, '', base);
         } catch {}
       }
+      refresh();
     }
   }
 }
@@ -78,6 +79,7 @@ function refresh() {
 }
 
 initFromUrl();
+window.addEventListener('hashchange', e => initFromUrl());
 document.getElementById('content').addEventListener('change', e => refresh());
 document.getElementById('content').addEventListener('keyup', e => refresh());
 refresh();
