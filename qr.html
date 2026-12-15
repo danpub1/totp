@@ -19,7 +19,7 @@
       .spacer { font-size: 0.625rem; }
       .footer { font-size: 0.8125rem; }
       .title { margin-bottom:0; margin-top:0; border:none;}
-      .longInput { width:29rem; }
+      .longInput { width:34.5rem; }
       .qrcodeCanvas { display: block; margin: 0 auto; }
       b { font-weight: 700; }
       input { font-family:monospace; font-size:0.875rem; font-weight:400 }
@@ -29,7 +29,7 @@
     <h2 class="title"><b>qr</b></h2>
     <b class="leader">QR Code Generator</b>
     <div class="spacer">&nbsp;</div>
-    <div><b>Content:</b> <input id="content" type="text" value="" class="longInput" /></div>
+    <div><b>Content:</b><br /><textarea id="content" rows="4" cols="80" class="longInput"></textarea></div>
     <canvas class="qrcodeCanvas" id="qrcode"></canvas>
     <div class="spacer">&nbsp;</div>
     <div class="footer">&copy; 2026 danpub1, <a href="https://github.com/danpub1/totp">repository on github</a>, uses <a href="https://github.com/soldair/node-qrcode">soldair/node-qrcode</a> (MIT)</div>
@@ -43,7 +43,7 @@ function initFromUrl() {
   var content = '';
   if (splitAt != -1 && url.length > splitAt+1) {
     base = url.substring(0, splitAt)
-    content = url.substring(splitAt+1)
+    content = decodeURIComponent(url.substring(splitAt+1))
     if (content) {
       document.getElementById('content').value = content;
       if (base) {
