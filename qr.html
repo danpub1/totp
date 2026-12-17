@@ -30,7 +30,7 @@
     <b class="leader">QR Code Generator</b>
     <div class="spacer">&nbsp;</div>
     <div><b>Content:</b><br /><textarea id="content" rows="4" cols="80" class="longInput"></textarea></div>
-    <canvas class="qrcodeCanvas" id="qrcode"></canvas>
+    <a href="" id="link"><canvas class="qrcodeCanvas" id="qrcode"></canvas></a>
     <div class="spacer">&nbsp;</div>
     <div class="footer">&copy; 2026 danpub1, <a href="https://github.com/danpub1/totp">repository on github</a>, uses <a href="https://github.com/soldair/node-qrcode">soldair/node-qrcode</a> (MIT)</div>
     <script type="module">
@@ -66,13 +66,21 @@ function clear() {
 
 function refresh() {
   var content = document.getElementById('content').value;
+  var link = document.getElementById('link')
+  var canvas = document.getElementById('qrcode')
   if (content) {
-    QRCode.toCanvas(document.getElementById('qrcode'), content, { errorCorrectionLevel: 'M', width: 512 }, function (error) {
+    QRCode.toCanvas(canvas, content, { errorCorrectionLevel: 'M', width: 512 }, function (error) {
       if (error) {
         console.error(error);
         clear();
       }
     });
+    QRCode.toDataURL(content, { errorCorrectionLevel: 'M', width: 512 }).then(url => {
+       link.href = url;
+    })
+   .catch(err => {
+    console.error(err)
+    })
   } else {
     clear();
   }
